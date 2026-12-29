@@ -1,0 +1,352 @@
+/* =========================================================
+   Chord Quest: page around the game canvas, HUD, pause,
+   touch controls. Colours match css/style.css.
+   ========================================================= */
+
+:root {
+  --green-200: #c8f0a8;
+  --green-300: #a6e37f;
+  --green-400: #7fcd55;
+  --green-600: #4f9a35;
+  --green-800: #2c5a22;
+  --ink: #1e2a1a;
+  --pink: #ff8fb1;
+  --pink-dark: #e0628d;
+  --gold: #ffd34d;
+  --gold-dark: #d39a1d;
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  --scale: 2;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-pixel);
+  color: #fff;
+}
+
+body { display: flex; align-items: center; justify-content: center; }
+
+/* ---------- Stage: canvas + everything drawn on top of it ---------- */
+.stage {
+  position: relative;
+  flex: none;
+  box-shadow: 0 0 0 4px var(--green-800);
+}
+#screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* one game pixel in screen pixels */
+.stage { --gp: calc(var(--scale) * 1px); }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: absolute;
+  top: calc(var(--gp) * 4);
+  left: calc(var(--gp) * 6);
+  right: calc(var(--gp) * 6);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--gp) * 14);
+  font-size: calc(var(--gp) * 8);
+  line-height: 1;
+  text-shadow:
+    var(--gp) 0 var(--ink), calc(var(--gp) * -1) 0 var(--ink),
+    0 var(--gp) var(--ink), 0 calc(var(--gp) * -1) var(--ink);
+  pointer-events: none;
+}
+.hud img {
+  display: block;
+  height: calc(var(--gp) * 7);
+  image-rendering: pixelated;
+  filter: drop-shadow(var(--gp) var(--gp) 0 var(--ink));
+}
+.hud-hearts { display: flex; gap: calc(var(--gp) * 2); }
+.hud-hearts img { height: calc(var(--gp) * 6); }
+.hud-item { display: flex; align-items: center; gap: calc(var(--gp) * 3); }
+.hud-level { margin-left: auto; }
+.hud-btn {
+  pointer-events: auto;
+  font: inherit;
+  font-size: calc(var(--gp) * 6);
+  line-height: 1;
+  color: #fff;
+  background: var(--pink);
+  border: 0;
+  padding: calc(var(--gp) * 2) calc(var(--gp) * 3);
+  box-shadow: 0 0 0 var(--gp) var(--ink);
+  cursor: pointer;
+}
+.hud-mute { background: var(--gold); margin-right: calc(var(--gp) * -8); padding: calc(var(--gp) * 1.5) calc(var(--gp) * 2); }
+.hud-mute img { height: calc(var(--gp) * 6); filter: none; }
+.hud-skip { display: none; font-size: calc(var(--gp) * 5); padding: calc(var(--gp) * 2.5) calc(var(--gp) * 3); }
+
+/* The story screens (cutscenes, the birthday screen): no HUD but mute, no touch controls. */
+body[data-mode="cutscene"] .hud > :not(.hud-mute):not(.hud-skip),
+body[data-mode="birthday"] .hud > :not(.hud-mute) { display: none; }
+body[data-mode="cutscene"] .hud-skip { display: block; margin-left: auto; }
+body[data-mode="birthday"] .hud-mute { margin-left: auto; margin-right: 0; }
+body[data-mode="cutscene"] .boss-bar, body[data-mode="birthday"] .boss-bar { display: none; }
+body[data-mode="cutscene"] .touch, body[data-mode="birthday"] .touch { display: none; }
+body[data-mode="cutscene"] .stage { cursor: pointer; }
+
+/* ---------- Dialog box: cutscene lines and boss lines ---------- */
+.dialog-box {
+  position: absolute;
+  left: calc(var(--gp) * 8);
+  right: calc(var(--gp) * 8);
+  bottom: calc(var(--gp) * 6);
+  min-height: calc(var(--gp) * 38);
+  padding: calc(var(--gp) * 6) calc(var(--gp) * 8) calc(var(--gp) * 7);
+  background: #fff8e6;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 var(--gp) var(--ink),
+    inset 0 calc(var(--gp) * -2) 0 #e8dcc0,
+    0 0 0 calc(var(--gp) * 2) #fff,
+    0 0 0 calc(var(--gp) * 3) var(--ink);
+  pointer-events: none;
+}
+.dialog-box[hidden] { display: none; }
+/* boss lines in a level: at the top, under the boss's health bar, so the fight on the floor stays in view */
+body[data-mode="dialog"] .dialog-box { top: calc(var(--gp) * 34); bottom: auto; }
+.dialog-name {
+  position: absolute;
+  top: calc(var(--gp) * -6);
+  left: calc(var(--gp) * 6);
+  font-size: calc(var(--gp) * 6);
+  line-height: 1;
+  padding: calc(var(--gp) * 2) calc(var(--gp) * 4);
+  color: #fff;
+  background: var(--pink-dark);
+  box-shadow: 0 0 0 var(--gp) var(--ink);
+}
+.dialog-text { font-size: calc(var(--gp) * 7); line-height: 1.75; }
+.dialog-rest { visibility: hidden; }
+.dialog-next {
+  position: absolute;
+  right: calc(var(--gp) * 6);
+  bottom: calc(var(--gp) * 3);
+  font-size: calc(var(--gp) * 6);
+  color: var(--pink-dark);
+  visibility: hidden;
+}
+.dialog-box.done .dialog-next { visibility: visible; animation: nudge .7s steps(2) infinite; }
+@keyframes nudge { 50% { transform: translateY(var(--gp)); } }
+
+/* ---------- Boss health bar (under the HUD row, during a boss fight) ---------- */
+.boss-bar {
+  position: absolute;
+  top: calc(var(--gp) * 19);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--gp) * 4);
+  font-size: calc(var(--gp) * 6);
+  line-height: 1;
+  text-shadow: var(--gp) var(--gp) 0 var(--ink);
+  pointer-events: none;
+}
+.boss-bar[hidden] { display: none; }
+.boss-health {
+  display: block;
+  width: calc(var(--gp) * 100);
+  height: calc(var(--gp) * 6);
+  background: var(--ink);
+  box-shadow: 0 0 0 var(--gp) #fff;
+}
+.boss-fill {
+  display: block;
+  height: 100%;
+  background: var(--pink);
+  box-shadow: inset 0 calc(var(--gp) * -2) 0 var(--pink-dark);
+  transition: width .15s steps(3);
+}
+
+/* ---------- Pause overlay ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--gp) * 8);
+  background: rgba(30, 42, 26, .72);
+  text-align: center;
+}
+.overlay[hidden] { display: none; }
+.overlay-title {
+  font-size: calc(var(--gp) * 14);
+  color: var(--pink);
+  text-shadow: calc(var(--gp) * 2) calc(var(--gp) * 2) 0 var(--ink);
+  margin-bottom: calc(var(--gp) * 4);
+}
+.px-btn {
+  font: inherit;
+  font-size: calc(var(--gp) * 7);
+  color: var(--ink);
+  background: var(--gold);
+  border: 0;
+  padding: calc(var(--gp) * 5) calc(var(--gp) * 8);
+  box-shadow:
+    inset calc(var(--gp) * -2) calc(var(--gp) * -2) 0 var(--gold-dark),
+    0 0 0 var(--gp) var(--ink);
+  cursor: pointer;
+}
+.px-btn.alt { background: var(--green-300); box-shadow: inset calc(var(--gp) * -2) calc(var(--gp) * -2) 0 var(--green-600), 0 0 0 var(--gp) var(--ink); }
+.px-btn:focus-visible, .hud-btn:focus-visible { outline: calc(var(--gp) * 1) dashed #fff; outline-offset: calc(var(--gp) * 2); }
+
+/* ---------- Title card, level complete, level select ---------- */
+.overlay-row { display: flex; align-items: center; gap: calc(var(--gp) * 8); }
+.overlay.card { background: rgba(30, 42, 26, .86); gap: calc(var(--gp) * 6); cursor: pointer; }
+.card-game { font-size: calc(var(--gp) * 7); color: var(--gold); letter-spacing: var(--gp); }
+.card-name { font-size: calc(var(--gp) * 10); color: #fff; text-shadow: var(--gp) var(--gp) 0 var(--ink); }
+.card-taunt, .prince-line {
+  max-width: calc(var(--gp) * 250);
+  font-size: calc(var(--gp) * 6);
+  line-height: 1.7;
+  text-align: center;
+  color: var(--green-200);
+}
+.card-taunt b { color: var(--pink); font-weight: normal; }
+.card-taunt[hidden], .prince-line[hidden] { display: none; }
+
+.prince-says { display: flex; align-items: center; gap: calc(var(--gp) * 8); }
+.prince-face {
+  width: calc(var(--gp) * 28);
+  image-rendering: pixelated;
+  filter: drop-shadow(var(--gp) var(--gp) 0 var(--ink));
+}
+.prince-says .prince-line { max-width: calc(var(--gp) * 190); text-align: left; }
+.song-chords { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--gp) * 3); max-width: calc(var(--gp) * 260); }
+.chord-chip {
+  font-size: calc(var(--gp) * 6);
+  color: var(--ink);
+  background: var(--gold);
+  padding: calc(var(--gp) * 2) calc(var(--gp) * 3);
+  box-shadow: 0 0 0 var(--gp) var(--ink);
+}
+
+/* ---------- Birthday screen ---------- */
+.overlay.birthday { background: rgba(30, 20, 48, .55); gap: calc(var(--gp) * 7); }
+.birthday-title {
+  font-size: calc(var(--gp) * 12);
+  line-height: 1.6;
+  color: var(--gold);
+  text-shadow: calc(var(--gp) * 2) calc(var(--gp) * 2) 0 var(--ink);
+}
+.birthday-title span { color: var(--pink); }
+.birthday-line {
+  max-width: calc(var(--gp) * 250);
+  font-size: calc(var(--gp) * 7);
+  line-height: 1.8;
+  text-shadow: var(--gp) var(--gp) 0 var(--ink);
+}
+.birthday-from { font-size: calc(var(--gp) * 6); color: var(--green-200); text-shadow: var(--gp) var(--gp) 0 var(--ink); }
+
+.level-list { display: flex; flex-direction: column; gap: calc(var(--gp) * 4); }
+.px-btn.level-btn { min-width: calc(var(--gp) * 170); text-align: left; padding: calc(var(--gp) * 3) calc(var(--gp) * 6); font-size: calc(var(--gp) * 6); }
+.px-btn.level-btn.selected { outline: var(--gp) dashed #fff; outline-offset: calc(var(--gp) * 2); }
+.px-btn:disabled, .px-btn.locked { background: #6d7a68; box-shadow: inset calc(var(--gp) * -2) calc(var(--gp) * -2) 0 #4d5749, 0 0 0 var(--gp) var(--ink); color: #c9d1c5; cursor: default; }
+.px-btn.ending-btn { background: var(--pink); box-shadow: inset calc(var(--gp) * -2) calc(var(--gp) * -2) 0 var(--pink-dark), 0 0 0 var(--gp) var(--ink); }
+.px-btn.small { font-size: calc(var(--gp) * 5); padding: calc(var(--gp) * 3) calc(var(--gp) * 5); }
+.confirm-q { font-size: calc(var(--gp) * 6); }
+.overlay-row[hidden], .px-btn[hidden] { display: none; }
+
+/* ---------- Touch controls (phones only) ---------- */
+.touch { display: none; }
+body.has-touch .touch {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.touch .dpad, .touch .tbtn {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  opacity: .55;
+}
+.touch .dpad {
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 148px;
+  height: 72px;
+  display: flex;
+  background: rgba(255, 255, 255, .25);
+  border: 3px solid var(--ink);
+}
+.dpad .arrow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.dpad .arrow.l { border-right: 3px solid var(--ink); }
+.dpad.left .arrow.l, .dpad.right .arrow.r { background: rgba(255, 255, 255, .45); }
+
+.touch .buttons {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 160px;
+  height: 110px;
+}
+.tbtn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  font: inherit;
+  font-size: 18px;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.tbtn.a { right: 0; top: 0; background: var(--pink); }
+.tbtn.b { left: 0; bottom: 0; background: var(--green-400); }
+.tbtn.on { opacity: .9; transform: scale(.94); }
+
+/* Room left below the game for the thumbs (js/game.js fit()): the game sits at the top. */
+body.touch-room { align-items: flex-start; padding-top: env(safe-area-inset-top); }
+body.touch-room .touch .dpad { height: 60px; bottom: max(6px, env(safe-area-inset-bottom)); }
+body.touch-room .touch .buttons { height: 64px; width: 150px; bottom: max(6px, env(safe-area-inset-bottom)); }
+body.touch-room .tbtn { width: 60px; height: 60px; }
+
+/* ---------- Portrait phones: ask to rotate ---------- */
+.rotate { display: none; }
+@media (orientation: portrait) and (pointer: coarse) {
+  .rotate {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px;
+    background: var(--green-800);
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+    z-index: 10;
+  }
+  .rotate p:first-child { font-size: 48px; color: var(--pink); }
+}

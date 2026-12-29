@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>З днем народження, Вікторіє!</title>
+  <meta name="theme-color" content="#c8f0a8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ ВЕРХНЯ ПАНЕЛЬ ============ -->
+  <header class="topbar">
+    <a href="#top" class="logo">
+      <span class="sprite" data-sprite="heart" data-scale="3"></span>
+      <span>ДН.EXE</span>
+    </a>
+    <nav class="nav">
+      <a href="#card">Листівка</a>
+      <a href="#levelup">Рівень</a>
+      <a href="#quest">Квест</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ ГОЛОВНИЙ ЕКРАН ============ -->
+    <section class="hero" id="top">
+      <div class="sky" aria-hidden="true">
+        <span class="sprite cloud c1" data-sprite="cloud"></span>
+        <span class="sprite cloud c2" data-sprite="cloud"></span>
+        <span class="sprite cloud c3" data-sprite="cloud"></span>
+        <span class="sprite twinkle t1" data-sprite="star" data-scale="3"></span>
+        <span class="sprite twinkle t2" data-sprite="star" data-scale="3"></span>
+        <span class="sprite twinkle t3" data-sprite="star" data-scale="2"></span>
+        <span class="sprite twinkle t4" data-sprite="star" data-scale="2"></span>
+      </div>
+
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="blink">&#9733;</span> ГРАВЧИНЯ 1: НОВИЙ РІВЕНЬ <span class="blink">&#9733;</span></p>
+        <h1 class="title">
+          <span>З ДНЕМ</span>
+          <span>НАРОДЖЕННЯ,</span>
+          <span class="name" data-bind="name">ВІКТОРІЄ</span>
+        </h1>
+
+        <button class="cake-btn" id="cake" type="button" aria-label="Задути свічку">
+          <span class="sprite" id="cakeSprite" data-sprite="cake" data-scale="9"></span>
+        </button>
+        <p class="hint" id="cakeHint">Натисни на торт і загадай бажання</p>
+
+        <a class="px-btn" id="startBtn" href="#card">&#9654; НАТИСНИ СТАРТ</a>
+      </div>
+
+      <div class="hero-chars" aria-hidden="true">
+        <div class="char princess">
+          <span class="sprite" data-sprite="princess"></span>
+        </div>
+        <div class="char prince">
+          <span class="note n1 sprite" data-sprite="note" data-scale="3"></span>
+          <span class="note n2 sprite" data-sprite="note" data-scale="3"></span>
+          <span class="note n3 sprite" data-sprite="note" data-scale="3"></span>
+          <span class="sprite flip" data-sprite="prince"></span>
+        </div>
+      </div>
+      <div class="ground" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ ЛИСТІВКА ============ -->
+    <section class="section" id="card">
+      <h2 class="section-title">ЛИСТІВКА ДЛЯ ТЕБЕ</h2>
+      <p class="section-sub">Натисни на листівку, щоб перевернути її</p>
+
+      <div class="postcard" id="postcard" tabindex="0" role="button" aria-pressed="false" aria-label="Листівка. Натисни, щоб перевернути.">
+        <div class="postcard-inner">
+
+          <!-- лицьовий бік -->
+          <div class="face front">
+            <span class="sprite corner tl" data-sprite="star" data-scale="4"></span>
+            <span class="sprite corner tr" data-sprite="star" data-scale="4"></span>
+            <p class="greet-small">ПРИВІТ З</p>
+            <p class="greet-big">РІВНЯ <span data-bind="age">28</span></p>
+            <div class="front-scene">
+              <span class="sprite" data-sprite="princess"></span>
+              <span class="sprite cake-bounce" data-sprite="cakeSmall"></span>
+              <span class="sprite flip" data-sprite="prince"></span>
+            </div>
+            <div class="front-grass"></div>
+            <span class="flip-tag">&#8635; ПЕРЕВЕРНИ</span>
+          </div>
+
+          <!-- зворотний бік -->
+          <div class="face back">
+            <div class="letter">
+              <p class="dear">З днем народження, <span data-bind="nameLetter">Вікторіє</span>)</p>
+              <p>Ще один рік, ще один рівень!</p>
+              <p>Бажаю щоб цей рік був надзвичайно крутим і насиченим, ранки були затишними, дні наповнені сміхом, а вечори були захопливими. Нехай усі бажання збуваються, а кожен новий рівень буде кращим за попередній!</p>
+              <p class="sign">Цілую,<br>Василь</p>
+            </div>
+            <div class="divider" aria-hidden="true"></div>
+            <div class="address">
+              <div class="stamp-row">
+                <div class="postmark" aria-hidden="true"><span>РІВЕНЬ</span><b>&#9733; <span data-bind="age">28</span> &#9733;</b></div>
+                <div class="stamp" aria-hidden="true"><span class="sprite" data-sprite="crown" data-scale="6"></span><small>+1 РІК</small></div>
+              </div>
+              <div class="lines">
+                <p><b>КОМУ:</b> Вікторії</p>
+                <p>Найвища вежа замку</p>
+                <p>Піксельне королівство</p>
+                <p>ІНДЕКС: РІВ-<span data-bind="age">28</span></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ НОВИЙ РІВЕНЬ ============ -->
+    <section class="section" id="levelup">
+      <h2 class="section-title">НОВИЙ РІВЕНЬ!</h2>
+      <p class="section-sub">Нові характеристики на цей рік</p>
+
+      <div class="px-box panel stats" data-reveal>
+        <div class="lv-row">
+          <span class="lv-label">РІВ</span>
+          <span class="lv-old" data-bind="agePrev">27</span>
+          <span class="lv-arrow">&#9654;</span>
+          <span class="lv-new" data-bind="age">28</span>
+        </div>
+        <div class="xp" aria-label="Досвід: 365 з 365 днів">
+          <div class="xp-fill"></div>
+        </div>
+        <p class="xp-label">ДОСВІД 365 / 365 ДНІВ <span class="blink">МАКС!</span></p>
+
+        <ul class="stat-list">
+          <li><span>ДОБРОТА</span><div class="bar" style="--v:10"></div><em>МАКС</em></li>
+          <li><span>УСМІШКА</span><div class="bar" style="--v:10"></div><em>МАКС</em></li>
+          <li><span>МИЛОТА</span><div class="bar" style="--v:10"></div><em>МАКС</em></li>
+          <li><span>МАГІЯ</span><div class="bar" style="--v:9"></div><em class="up">+1</em></li>
+        </ul>
+
+        <div class="skill">
+          <span class="sprite" data-sprite="star" data-scale="4"></span>
+          <p><b>НОВЕ ВМІННЯ</b>Робити кожен день яскравішим (пасивне, діє завжди)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ АНОНС ГРИ ============ -->
+    <section class="section" id="quest">
+      <h2 class="section-title">БОНУСНИЙ РІВЕНЬ</h2>
+      <p class="section-sub">Маленька гра, створена для тебе</p>
+
+      <div class="console">
+        <div class="game-screen" aria-label="Попередній перегляд гри «Квест акордів»">
+          <div class="hud">
+            <span class="hud-hearts"><span class="sprite" data-sprite="heart"></span><span class="sprite" data-sprite="heart"></span><span class="sprite" data-sprite="heart"></span></span>
+            <span class="hud-petals"><span class="sprite" data-sprite="petalIcon"></span>0</span>
+            <span>АКОРДИ 0/12</span>
+            <span>РІВЕНЬ 1</span>
+          </div>
+
+          <span class="sprite g-cloud gc1" data-sprite="cloud"></span>
+          <span class="sprite g-cloud gc2" data-sprite="cloud"></span>
+
+          <p class="game-logo">КВЕСТ АКОРДІВ<small>ВКРАДЕНІ АКОРДИ</small></p>
+
+          <div class="chord-block b1">C</div>
+          <div class="chord-block b2">Dm</div>
+          <div class="platform pl1"></div>
+          <div class="chord-block b3">G</div>
+          <div class="platform pl2"></div>
+          <div class="chord-block b4">Am</div>
+
+          <span class="sprite g-flower" data-sprite="flowerDaisy"></span>
+
+          <div class="g-char g-princess"><span class="sprite" data-sprite="princess"></span></div>
+          <div class="g-char g-prince">
+            <div class="bubble">?!</div>
+            <span class="sprite flip" data-sprite="prince"></span>
+          </div>
+
+          <a class="press-start blink" id="playLink" href="game/">НАТИСНИ СТАРТ</a>
+          <div class="g-ground"></div>
+          <div class="scanlines"></div>
+        </div>
+        <div class="console-label">
+          <span class="led"></span>
+          <span>ПІКСЕЛЬ-БОЙ &middot; КВЕСТ АКОРДІВ</span>
+        </div>
+      </div>
+
+      <div class="px-box dialog" data-reveal>
+        <span class="speaker">ПРИНЦ</span>
+        <p class="typewriter" id="typewriter" data-text="Вікторіє... я грав тобі нашу пісню, а Тейлор вкрала всі дванадцять акордів своїм мікрофоном і сховала їх по всьому королівству! Без них я не можу її дограти. Допоможеш мені їх повернути?"></p>
+        <span class="dialog-next blink" aria-hidden="true">&#9660;</span>
+      </div>
+
+      <div class="howto">
+        <div class="px-box howto-card" data-reveal>
+          <span class="sprite" data-sprite="princess" data-scale="4"></span>
+          <h3>БІЖИ Й СТРИБАЙ</h3>
+          <p>Проведи Вікторію піксельним королівством, повним пагорбів, хмар і хитрих платформ.</p>
+        </div>
+        <div class="px-box howto-card" data-reveal>
+          <span class="sprite" data-sprite="flowerTulip" data-scale="5"></span>
+          <h3>КВІТИ Й ПЕЛЮСТКИ</h3>
+          <p>Квітка дає пелюстки. Стріляй ними (X або B) у фальшиві ноти, папараці й кошенят або стрибай їм на голову.</p>
+        </div>
+        <div class="px-box howto-card" data-reveal>
+          <div class="chord-block mini">C</div>
+          <h3>ЗБИРАЙ АКОРДИ</h3>
+          <p>Вдар знизу по золотому блоку посеред рівня, а останній акорд чекає в кінці. По два-три на кожен із п'яти рівнів.</p>
+        </div>
+        <div class="px-box howto-card" data-reveal>
+          <span class="sprite" data-sprite="guitar" data-scale="4"></span>
+          <h3>ВІДНОВИ ПІСНЮ</h3>
+          <p>Поверни всі дванадцять акордів, і принц нарешті зіграє тобі пісню до кінця.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ПІДВАЛ ============ -->
+  <footer class="footer">
+    <p class="blink">ВСТАВ МОНЕТКУ, ЩОБ ПРОДОВЖИТИ</p>
+    <p>Зроблено з <span class="sprite" data-sprite="heart" data-scale="2"></span> &middot; <span data-bind="from">Принц з гітарою</span> &middot; 2026</p>
+    <div class="ground small" aria-hidden="true"></div>
+  </footer>
+
+  <script src="js/settings.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="game/js/sprites.js"></script>
+  <script src="game/js/save.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

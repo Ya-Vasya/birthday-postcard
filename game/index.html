@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Квест акордів: Вкрадені акорди</title>
+  <meta name="theme-color" content="#1e2a1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+  <div class="stage" id="stage">
+    <canvas id="screen" aria-label="Квест акордів"></canvas>
+
+    <div class="hud" aria-live="off">
+      <span class="hud-hearts" id="hudHearts"></span>
+      <span class="hud-item"><img id="hudPetalIcon" alt="Пелюстки"><span id="hudPetals">0</span></span>
+      <span class="hud-item"><img id="hudNoteIcon" alt="Акорди"><span id="hudChords">0/12</span></span>
+      <span class="hud-level" id="hudLevel">РІВЕНЬ 1</span>
+      <button class="hud-btn hud-skip" id="skipBtn" type="button">ПРОПУСТИТИ &#9654;&#9654;</button>
+      <button class="hud-btn hud-mute" id="muteBtn" type="button" aria-pressed="false" aria-label="Вимкнути звук"><img id="muteIcon" alt=""></button>
+      <button class="hud-btn hud-pause" id="pauseBtn" type="button" aria-label="Пауза">II</button>
+    </div>
+
+    <div class="dialog-box" id="dialogBox" hidden aria-live="polite">
+      <p class="dialog-name" id="dialogName"></p>
+      <p class="dialog-text"><span id="dialogTyped"></span><span class="dialog-rest" id="dialogRest" aria-hidden="true"></span></p>
+      <span class="dialog-next" aria-hidden="true">&#9660;</span>
+    </div>
+
+    <div class="boss-bar" id="bossBar" hidden>
+      <span class="boss-name" id="bossName"></span>
+      <span class="boss-health"><span class="boss-fill" id="bossFill"></span></span>
+    </div>
+
+    <div class="overlay" id="pause" hidden>
+      <p class="overlay-title">ПАУЗА</p>
+      <button class="px-btn" id="resumeBtn" type="button">&#9654; ПРОДОВЖИТИ</button>
+      <button class="px-btn alt" id="restartBtn" type="button">&#8635; ЗАНОВО</button>
+      <button class="px-btn alt" id="pauseLevelsBtn" type="button">&#9776; РІВНІ</button>
+    </div>
+
+    <div class="overlay card" id="titleCard" hidden>
+      <p class="card-game">КВЕСТ АКОРДІВ</p>
+      <p class="overlay-title" id="cardLevel">РІВЕНЬ 1</p>
+      <p class="card-name" id="cardName"></p>
+      <p class="card-taunt" id="cardTaunt"><b>ТЕЙЛОР:</b> <span></span></p>
+    </div>
+
+    <div class="overlay" id="levelComplete" hidden>
+      <p class="overlay-title">РІВЕНЬ ПРОЙДЕНО</p>
+      <div class="prince-says">
+        <img class="prince-face" id="princeFace" alt="Принц">
+        <p class="prince-line" id="princeLine"></p>
+      </div>
+      <p class="song-chords" id="songChords" aria-label="Зібрані акорди"></p>
+      <div class="overlay-row">
+        <button class="px-btn" id="continueBtn" type="button">ДАЛІ &#9654;</button>
+        <button class="px-btn alt" id="completeLevelsBtn" type="button">&#9776; РІВНІ</button>
+      </div>
+    </div>
+
+    <div class="overlay birthday" id="birthday" hidden>
+      <p class="birthday-title">З ДНЕМ НАРОДЖЕННЯ,<br><span id="birthdayName"></span></p>
+      <p class="birthday-line">Кожну пісню, яку я граю, я граю для тебе.</p>
+      <p class="birthday-from">&mdash; <span id="birthdayFrom"></span></p>
+      <div class="overlay-row">
+        <button class="px-btn alt" id="birthdayBackBtn" type="button">&#9664; ДО ЛИСТІВКИ</button>
+        <button class="px-btn" id="birthdayAgainBtn" type="button">ГРАТИ ЗНОВУ</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="levelSelect" hidden>
+      <p class="overlay-title">РІВНІ</p>
+      <div class="level-list" id="levelList"></div>
+      <button class="px-btn level-btn ending-btn" id="endingBtn" type="button" hidden>&#9829; ФІНАЛ</button>
+      <div class="overlay-row" id="selectActions">
+        <button class="px-btn alt small" id="selectBackBtn" type="button">&#9664; ДО ЛИСТІВКИ</button>
+        <button class="px-btn alt small" id="startOverBtn" type="button">&#8635; ПОЧАТИ СПОЧАТКУ</button>
+      </div>
+      <div class="overlay-row" id="startOverConfirm" hidden>
+        <span class="confirm-q">Стерти весь прогрес?</span>
+        <button class="px-btn small" id="startOverYes" type="button">ТАК</button>
+        <button class="px-btn alt small" id="startOverNo" type="button">НІ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="touch" id="touch" aria-hidden="true">
+    <div class="dpad"><span class="arrow l">&#9664;</span><span class="arrow r">&#9654;</span></div>
+    <div class="buttons">
+      <button class="tbtn b" data-action="shoot" type="button" tabindex="-1">B</button>
+      <button class="tbtn a" data-action="jump" type="button" tabindex="-1">A</button>
+    </div>
+  </div>
+
+  <div class="rotate" aria-hidden="true">
+    <p>&#8635;</p>
+    <p>Поверни телефон горизонтально</p>
+  </div>
+
+  <script src="../js/settings.js"></script>
+  <script src="../js/sprites.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/gfx.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/rng.js"></script>
+  <script src="js/chords.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/bgm.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/level.js"></script>
+  <script src="levels/test.js"></script>
+  <script src="levels/level1.js"></script>
+  <script src="levels/level2.js"></script>
+  <script src="levels/level3.js"></script>
+  <script src="levels/level4.js"></script>
+  <script src="levels/level5.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/body.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/pickups.js"></script>
+  <script src="js/signs.js"></script>
+  <script src="js/projectiles.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/bosses.js"></script>
+  <script src="js/taylor.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/dialog.js"></script>
+  <script src="js/cutscene.js"></script>
+  <script src="story/opening.js"></script>
+  <script src="story/ending.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/test-driver.js"></script>
+</body>
+</html>
